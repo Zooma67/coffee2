@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment</title>
+<style>
+
+body{
+    font-family:Arial;
+    background:#1a1006;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    background:rgb(235, 225, 225);
+    padding:40px;
+    width:420px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.box h2{
+    font-size:28px;
+}
+
+.price{
+    font-size:22px;
+    color:#2e7d32;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #722929;
+    border-radius:8px;
+}
+
+button{
+    background:#6d4c41;
+    color:white;
+    border:none;
+    padding:14px;
+    width:100%;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#472119;
+}
+
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2 id="drink"></h2>
+    <div class="price" id="price"></div>
+
+    <form onsubmit="submitOrder(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="email" placeholder="Email" required>
+        <input type="text" placeholder="Card Number" required>
+        <button type="submit">Buy</button>
+    </form>
+</div>
+
+<script>
+
+const name = localStorage.getItem("drinkName");
+const price = localStorage.getItem("drinkPrice");
+
+document.getElementById("drink").innerText = name;
+document.getElementById("price").innerText = price + " EGP";
+
+function submitOrder(e){
+    e.preventDefault();
+    alert("Payment Successful ✅");
+    localStorage.clear();
+}
+
+</script>
+
+</body>
+</html>
